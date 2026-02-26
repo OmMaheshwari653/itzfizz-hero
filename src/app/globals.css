@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --accent: #00e0ff;
+  --road-color: #1a1a2e;
+  --trail-color: #00e0ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #0d1117 40%, #0a0a0a 100%);
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.headline {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.headline-letter {
+  display: inline-block;
+  font-size: clamp(1.5rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  color: #ffffff;
+  text-transform: uppercase;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.road {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 180px;
+  transform: translateY(-50%);
+  background: var(--road-color);
+  border-top: 3px solid #2a2a4a;
+  border-bottom: 3px solid #2a2a4a;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.road-markings {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 30px;
+  padding-left: 20px;
+}
+
+.road-dash {
+  width: 40px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.car {
+  position: absolute;
+  left: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 120px;
+  height: auto;
+  filter: drop-shadow(0 0 20px rgba(0, 224, 255, 0.3));
+  will-change: transform;
+  pointer-events: none;
+}
+
+.trail {
+  position: absolute;
+  left: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  width: 75px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 224, 255, 0.1) 10%,
+    rgba(0, 224, 255, 0.4) 50%,
+    var(--trail-color) 100%
+  );
+  border-radius: 3px;
+  z-index: 3;
+  box-shadow:
+    0 0 15px rgba(0, 224, 255, 0.3),
+    0 0 40px rgba(0, 224, 255, 0.1);
+  will-change: width;
+}
+
+.value-text {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 10;
+  will-change: top, opacity;
+}
+
+.text-box {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 26px;
+  width: 180px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  z-index: 10;
+  will-change: transform, opacity;
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.text-box:hover {
+  box-shadow: 0 0 30px rgba(0, 224, 255, 0.12);
+  border-color: rgba(0, 224, 255, 0.15);
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-desc {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.after-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #0a0a0a 0%, #111827 100%);
+}
+
+.after-hero-content {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.after-hero-content h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.after-hero-content p {
+  font-size: 1rem;
+}
+
+.pin-spacer {
+  width: 100% !important;
+}
+
+@media (max-width: 1024px) {
+  .text-box {
+    width: 160px;
+    padding: 18px 20px;
+  }
+
+  .stat-number {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .headline-letter {
+    font-size: clamp(1rem, 3vw, 1.8rem);
+    letter-spacing: 0.25em;
+  }
+
+  .road {
+    height: 120px;
+  }
+
+  .car {
+    width: 80px;
+  }
+
+  .text-box {
+    width: 140px;
+    padding: 14px 16px;
+    gap: 5px;
+    border-radius: 10px;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+  }
+
+  .stat-desc {
+    font-size: 0.68rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 480px) {
+  .headline-letter {
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+  }
+
+  .text-box {
+    width: 110px;
+    padding: 10px 12px;
+    gap: 4px;
+    border-radius: 8px;
+  }
+
+  .stat-number {
+    font-size: 1.1rem;
+  }
+
+  .stat-desc {
+    font-size: 0.6rem;
+    line-height: 1.3;
+  }
+
+  .car {
+    width: 60px;
+  }
+}
